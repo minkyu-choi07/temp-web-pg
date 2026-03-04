@@ -96,15 +96,31 @@ body{
 .info-table{width:100%;border-collapse:collapse;margin-bottom:20px}
 .info-table th,.info-table td{text-align:left;padding:10px 14px;font-size:12px;border-bottom:1px solid var(--border)}
 .info-table th{font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-size:10px}
+.top-banner{background:#111;color:#fff;padding:10px 24px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.3px}
+.top-banner .brand{font-weight:700;font-size:14px}
+.top-banner .sep{width:1px;height:14px;background:rgba(255,255,255,.25)}
+.top-banner .desc{font-size:12px;color:rgba(255,255,255,.7);font-weight:400}
+.site-footer{background:#111;color:rgba(255,255,255,.6);padding:32px 24px;text-align:center;font-size:12px;line-height:1.8}
+.site-footer .footer-brand{color:#fff;font-weight:700;font-size:14px;margin-bottom:4px}
+.site-footer .footer-links{display:flex;justify-content:center;gap:16px;margin:10px 0}
+.site-footer .footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:11px;transition:color .15s}
+.site-footer .footer-links a:hover{color:#fff}
+.site-footer .copyright{font-size:11px;color:rgba(255,255,255,.35);margin-top:8px}
 @media(max-width:640px){
   .hero{padding:40px 16px 56px}.hero h1{font-size:22px}
   .info-grid{grid-template-columns:repeat(2,1fr)}
   .card-head{padding:20px;flex-direction:column}.card-body{padding:20px}
   .card-footer{padding:14px 20px}.tab-btn{padding:6px 10px;font-size:11px}
+  .top-banner{flex-wrap:wrap;padding:8px 16px;gap:6px}
 }
 </style>
 </head>
 <body>
+<div class="top-banner">
+  <span class="brand">글로벌공대인</span>
+  <span class="sep"></span>
+  <span class="desc">US 이공계 취업 · 코딩 인터뷰 전문 과외</span>
+</div>
 <div class="hero">
   <div class="hero-badge">TRANSPORTATION ENGINEERING</div>
   <h1>Coding Interview Curriculum</h1>
@@ -145,6 +161,16 @@ body{
     </div>
   </div>
 </div>
+<footer class="site-footer">
+  <div class="footer-brand">글로벌공대인</div>
+  <div style="font-size:12px;color:rgba(255,255,255,.5)">US 이공계 취업 · 코딩 인터뷰 전문 과외</div>
+  <div class="footer-links">
+    <a href="#">커리큘럼</a>
+    <a href="#">수강 문의</a>
+    <a href="#">후기</a>
+  </div>
+  <div class="copyright">&copy; 2025 글로벌공대인. All rights reserved.</div>
+</footer>
 <script>
 const S=[
   {id:'s1',n:1,ph:'foundations',phl:'Foundations',t:'Python for Interviews — 시간복잡도 · 기본 패턴',note:'미국 인터뷰는 CoderPad에서 함수 시그니처 주고 바로 구현하는 형식. input() 안 씀. 이 형식에 익숙해지는 게 첫 번째 목표.',topics:['LeetCode 스타일 함수 형식 — def solution(nums: List[int]) -> int','Big-O 시간·공간복잡도 — 면접관이 "time complexity?" 물으면 바로 답할 수 있게','Two Pointers, Sliding Window 기초 — 배열 문제의 70%가 이 패턴','문자열: reverse, palindrome, anagram 같은 고전 문제'],tags:['Big-O','Two Pointers','Sliding Window','String'],rev:null,hw:'LeetCode Easy 5문제: Two Sum, Valid Parentheses, Best Time to Buy and Sell Stock, Valid Anagram, Merge Two Sorted Lists'},
