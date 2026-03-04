@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Interview Curriculum — Subin Kim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fafafa;--surface:#fff;--text:#1a1a1a;--text2:#555;--text3:#999;
+  --accent:#2563eb;--accent-soft:#eff6ff;--accent-mid:#dbeafe;
+  --green:#059669;--green-soft:#ecfdf5;
+  --orange:#d97706;--orange-soft:#fffbeb;
+  --purple:#7c3aed;--purple-soft:#f5f3ff;
+  --border:#e5e7eb;--radius:16px;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 1px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.08);
+}
+body{
+  font-family:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+.hero{
+  background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 100%);
+  color:#fff;padding:56px 24px 72px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:var(--bg);border-radius:40px 40px 0 0}
+.hero-badge{display:inline-block;padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.15);font-size:12px;font-weight:500;letter-spacing:.5px;margin-bottom:16px}
+.hero h1{font-size:28px;font-weight:700;letter-spacing:-.5px;margin-bottom:8px}
+.hero p{font-size:14px;opacity:.75;font-weight:300;max-width:500px;margin:0 auto}
+.info-strip{max-width:720px;margin:-36px auto 0;padding:0 20px;position:relative;z-index:2}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.info-cell{background:var(--surface);padding:18px 16px;text-align:center}
+.info-cell .lbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:4px;font-weight:600}
+.info-cell .val{font-size:13px;font-weight:600;color:var(--text)}
+.tabs-wrap{max-width:720px;margin:32px auto 0;padding:0 20px;position:sticky;top:0;z-index:50}
+.tabs-inner{background:var(--surface);border-radius:12px;padding:4px;box-shadow:var(--shadow);display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border:1px solid var(--border)}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;border:none;background:transparent;padding:8px 16px;border-radius:8px;font-size:12px;font-family:inherit;cursor:pointer;color:var(--text3);transition:all .15s;font-weight:500;white-space:nowrap}
+.tab-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.tab-btn.active{background:var(--accent);color:#fff}
+.tab-btn.done{color:var(--green)}
+.tab-num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:700;margin-right:3px}
+.tab-btn.active .tab-num{background:rgba(255,255,255,.2)}
+.main{max-width:720px;margin:24px auto 80px;padding:0 20px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--border)}
+.card-head{padding:28px 32px 24px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.sess-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:6px}
+.sess-title{font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:1.3}
+.phase-tag{flex-shrink:0;padding:4px 12px;border-radius:99px;font-size:11px;font-weight:600;margin-top:4px}
+.phase-foundations{background:var(--accent-soft);color:var(--accent)}
+.phase-core{background:var(--purple-soft);color:var(--purple)}
+.phase-domain{background:var(--orange-soft);color:var(--orange)}
+.phase-final{background:var(--green-soft);color:var(--green)}
+.card-body{padding:28px 32px}
+.sec{margin-bottom:28px}.sec:last-child{margin-bottom:0}
+.sec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.note{padding:14px 18px;border-radius:10px;font-size:13px;line-height:1.7;background:var(--accent-soft);border:1px solid var(--accent-mid)}
+.topics{list-style:none;display:flex;flex-direction:column}
+.topics li{padding:12px 0 12px 20px;position:relative;font-size:13px;line-height:1.6;border-bottom:1px solid #f3f4f6}
+.topics li:last-child{border-bottom:none}
+.topics li::before{content:'';position:absolute;left:0;top:19px;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.2}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:500;background:#f3f4f6;color:var(--text2)}
+.hw-review{padding:10px 14px;border-radius:8px;background:var(--green-soft);border:1px solid #d1fae5;font-size:12px;color:var(--green);font-weight:600;margin-bottom:10px}
+.hw-box{padding:14px 18px;border-radius:10px;background:var(--orange-soft);border:1px solid #fef3c7;font-size:13px;line-height:1.6}
+.card-footer{display:flex;align-items:center;gap:10px;padding:16px 32px;border-top:1px solid var(--border);cursor:pointer;user-select:none;transition:background .1s}
+.card-footer:hover{background:#fafafa}
+.chk{width:20px;height:20px;border:2px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.chk.on{background:var(--green);border-color:var(--green)}
+.chk svg{opacity:0;transition:opacity .15s}.chk.on svg{opacity:1}
+.chk-label{font-size:12px;color:var(--text3);font-weight:500}
+.chk-label.on{color:var(--green)}
+.progress-card{background:var(--surface);border-radius:var(--radius);padding:24px 28px;box-shadow:var(--shadow);margin-bottom:20px;border:1px solid var(--border)}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.progress-top .left{font-size:13px;color:var(--text2);font-weight:500}
+.progress-top .right{font-size:14px;color:var(--accent);font-weight:700}
+.bar-track{height:6px;background:#f3f4f6;border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);border-radius:3px;transition:width .4s ease}
+.ov-list{display:flex;flex-direction:column;gap:8px}
+.ov-item{background:var(--surface);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .15s;border:1px solid var(--border)}
+.ov-item:hover{border-color:var(--accent);box-shadow:var(--shadow-lg)}
+.ov-num{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.ov-num.ov-done{background:var(--green);color:#fff;border-radius:50%}
+.ov-body{flex:1;min-width:0}
+.ov-title{font-size:13px;font-weight:600;margin-bottom:1px}
+.ov-desc{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-phase{flex-shrink:0;padding:3px 10px;border-radius:99px;font-size:10px;font-weight:600}
+.notes-card{background:var(--surface);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-top:20px;border:1px solid var(--border)}
+.notes-card h3{font-size:14px;font-weight:700;margin-bottom:14px}
+.notes-card p{font-size:12.5px;color:var(--text2);line-height:1.7;margin-bottom:8px}
+.notes-card p:last-child{margin-bottom:0}
+.info-table{width:100%;border-collapse:collapse;margin-bottom:20px}
+.info-table th,.info-table td{text-align:left;padding:10px 14px;font-size:12px;border-bottom:1px solid var(--border)}
+.info-table th{font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-size:10px}
+@media(max-width:640px){
+  .hero{padding:40px 16px 56px}.hero h1{font-size:22px}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .card-head{padding:20px;flex-direction:column}.card-body{padding:20px}
+  .card-footer{padding:14px 20px}.tab-btn{padding:6px 10px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-badge">TRANSPORTATION ENGINEERING</div>
+  <h1>Coding Interview Curriculum</h1>
+  <p>US 취업 대비 · Data Science / SWE / Research</p>
+</div>
+<div class="info-strip">
+  <div class="info-grid">
+    <div class="info-cell"><div class="lbl">Student</div><div class="val">김수빈</div></div>
+    <div class="info-cell"><div class="lbl">Background</div><div class="val">KORAIL → US MS</div></div>
+    <div class="info-cell"><div class="lbl">Level</div><div class="val">LC Easy ~ Med</div></div>
+    <div class="info-cell"><div class="lbl">Format</div><div class="val">1hr / week</div></div>
+  </div>
+</div>
+<div class="tabs-wrap">
+  <div class="tabs-inner" id="tabs">
+    <button class="tab-btn active" data-t="overview">Overview</button>
+  </div>
+</div>
+<div class="main" id="main">
+  <div class="panel active" id="overview">
+    <div class="progress-card">
+      <div class="progress-top"><span class="left">Progress</span><span class="right" id="prog-txt">0 / 10</span></div>
+      <div class="bar-track"><div class="bar-fill" id="prog-bar" style="width:0%"></div></div>
+    </div>
+    <div class="ov-list" id="ov-list"></div>
+    <div class="notes-card">
+      <h3>커리큘럼 설계 배경</h3>
+      <table class="info-table">
+        <tr><th>항목</th><th>내용</th></tr>
+        <tr><td>시간 배분</td><td>개념 15분 + 문제풀이 35분 + 숙제 리뷰 10분</td></tr>
+        <tr><td>플랫폼</td><td>LeetCode + HackerRank SQL + Kaggle</td></tr>
+        <tr><td>언어</td><td>Python 전체, SQL (세션 6), pandas (세션 7~9)</td></tr>
+        <tr><td>숙제</td><td>매주 3~5문제 + 미니 프로젝트</td></tr>
+      </table>
+      <p>미국 교통공학 취업은 순수 알고리즘보다 "데이터를 다룰 줄 아는가"를 더 봄. DOT, 컨설팅펌, 테크회사 교통팀 모두 Python + SQL + 도메인 데이터 처리가 기본.</p>
+      <p>SWE 포지션은 LeetCode Medium 수준, Data Scientist/Research 쪽은 pandas + GIS + 통계 코딩이 핵심. 이 커리큘럼은 앞쪽 알고리즘 + 뒤쪽 도메인 코딩으로 둘 다 커버.</p>
+      <p>수빈님의 KORAIL 경력은 미국에서 큰 차별점. "철도 데이터로 이런 분석을 해봤다"는 스토리가 있으면 면접에서 매우 강력함.</p>
+    </div>
+  </div>
+</div>
+<script>
+const S=[
+  {id:'s1',n:1,ph:'foundations',phl:'Foundations',t:'Python for Interviews — 시간복잡도 · 기본 패턴',note:'미국 인터뷰는 CoderPad에서 함수 시그니처 주고 바로 구현하는 형식. input() 안 씀. 이 형식에 익숙해지는 게 첫 번째 목표.',topics:['LeetCode 스타일 함수 형식 — def solution(nums: List[int]) -> int','Big-O 시간·공간복잡도 — 면접관이 "time complexity?" 물으면 바로 답할 수 있게','Two Pointers, Sliding Window 기초 — 배열 문제의 70%가 이 패턴','문자열: reverse, palindrome, anagram 같은 고전 문제'],tags:['Big-O','Two Pointers','Sliding Window','String'],rev:null,hw:'LeetCode Easy 5문제: Two Sum, Valid Parentheses, Best Time to Buy and Sell Stock, Valid Anagram, Merge Two Sorted Lists'},
+  {id:'s2',n:2,ph:'foundations',phl:'Foundations',t:'자료구조 — Stack, Queue, Heap, Linked List',note:'개념은 학점은행제에서 배웠으니 "이 문제에서 왜 이 자료구조를 쓰는지" 판단 연습. 면접에서 선택 이유까지 설명하는 게 세트.',topics:['Stack: 괄호 매칭, monotonic stack — 미국 면접 단골','Queue/Deque: BFS 기반 문제의 기본 도구','Heap (heapq): Top-K 문제, Priority Queue','Linked List: reverse, cycle detection (Floyd\'s algorithm)'],tags:['Stack','Heap','heapq','Linked List','Floyd'],rev:'세션 1 숙제 리뷰',hw:'LeetCode 5문제: Min Stack, Kth Largest Element, Reverse Linked List, Implement Queue using Stacks, Top K Frequent Elements'},
+  {id:'s3',n:3,ph:'foundations',phl:'Foundations',t:'Hash Map 활용 + Binary Search',note:'미국 코딩 인터뷰에서 가장 많이 나오는 패턴 두 가지. Hash Map은 거의 모든 Medium 문제에서 쓰임.',topics:['Hash Map 패턴: frequency count, grouping, one-pass','collections.Counter, defaultdict — Pythonic하게 쓰는 법','Binary Search: bisect 모듈 + "답을 이분탐색" 패턴','Parametric Search: 최적값 찾기 응용'],tags:['HashMap','Counter','Binary Search','bisect'],rev:'자료구조 숙제 리뷰',hw:'LeetCode 5문제: Group Anagrams, Subarray Sum Equals K, Search in Rotated Sorted Array, Find Min in Rotated Sorted Array, LRU Cache'},
+  {id:'s4',n:4,ph:'core',phl:'Core Algo',t:'Graph — BFS/DFS + Dijkstra',note:'교통공학이랑 가장 직결. 도로 네트워크 = 그래프, 최단경로 = Dijkstra. 수빈님이 가장 잘 이야기할 수 있는 영역.',topics:['Graph 표현: adjacency list vs matrix — 언제 뭘 쓰는지','BFS: 최단거리 (unweighted), connected components','DFS: 재귀 vs 스택, cycle detection, topological sort','Dijkstra: heapq 기반 — 교통 네트워크 최단경로와 직접 연결','교통 도메인 예시: 역 간 최단경로, 네트워크 연결성 분석'],tags:['BFS','DFS','Dijkstra','Graph','Shortest Path'],rev:'Hash/Binary Search 숙제 리뷰',hw:'LeetCode 4문제: Number of Islands, Course Schedule, Network Delay Time, Shortest Path in Binary Matrix + 보너스: 서울 지하철 최단경로 구현'},
+  {id:'s5',n:5,ph:'core',phl:'Core Algo',t:'Dynamic Programming + Greedy',note:'DP는 Medium~Hard 경계에 항상 나옴. 10세션에 마스터는 무리니까 "패턴 인식"에 집중.',topics:['DP 기본: memoization (top-down) vs tabulation (bottom-up)','1D DP: Climbing Stairs, House Robber, Coin Change','2D DP 맛보기: Unique Paths, LCS','Greedy: interval scheduling — 정렬 후 탐욕 선택','DP vs Greedy 구분법'],tags:['DP','Memoization','Greedy','Interval'],rev:'Graph 숙제 리뷰',hw:'LeetCode 5문제: Climbing Stairs, Coin Change, Longest Increasing Subsequence, Jump Game, Merge Intervals'},
+  {id:'s6',n:6,ph:'core',phl:'Core Algo',t:'SQL for Data Interviews',note:'Data Scientist/Analyst 면접에서 SQL 필수. 미국은 HackerRank 라이브 SQL 테스트가 많음.',topics:['JOIN 완벽 정리: INNER, LEFT, SELF JOIN','Window Functions: ROW_NUMBER, RANK, LAG/LEAD, running totals','GROUP BY + HAVING + 서브쿼리 중첩','CTE: 복잡한 쿼리를 읽기 쉽게 쪼개기','교통 데이터 예시: 시간대별 교통량 집계, 연속 혼잡 구간'],tags:['SQL','Window Functions','JOIN','CTE'],rev:'DP/Greedy 숙제 리뷰',hw:'HackerRank SQL Medium 4문제 + LeetCode SQL 2문제 (Nth Highest Salary, Department Top Three Salaries)'},
+  {id:'s7',n:7,ph:'domain',phl:'Domain',t:'Pandas + Data Wrangling',note:'미국 DS 면접에서 "이 CSV 줄테니 분석해봐" 같은 take-home이 자주 나옴. pandas 자유자재로 써야 함.',topics:['pandas 핵심: merge, groupby, pivot_table, apply','시계열 처리: resample, rolling window, shift','결측치/이상치: fillna, interpolate, IQR method','Data pipeline: raw CSV → 전처리 → 분석 → 시각화','실습: NYC Taxi / GTFS 데이터셋 다루기'],tags:['pandas','groupby','time-series','NYC Taxi'],rev:'SQL 숙제 리뷰',hw:'Kaggle NYC Taxi 데이터로 미니 분석: 시간대별 평균 속도, 구간별 수요 집계, matplotlib 시각화'},
+  {id:'s8',n:8,ph:'domain',phl:'Domain',t:'GIS + Spatial Data — 교통공학 필수',note:'미국 교통 엔지니어링 포지션에서 공간 데이터 능력은 거의 필수. Python으로 GIS 하는 법.',topics:['GeoPandas: shapefile 읽기, CRS 변환, spatial join','Shapely: buffer, intersection, distance 계산','Folium/Plotly: 인터랙티브 지도 시각화','GTFS 포맷 이해 + Python 파싱','실습: 미국 도시 버스 노선 시각화 + 역 접근성 분석'],tags:['GeoPandas','Shapely','Folium','GTFS','Spatial Join'],rev:'Pandas 숙제 리뷰',hw:'GTFS 데이터: 노선별 정류장 수, 정류장 간 거리, Folium 지도 HTML 제출'},
+  {id:'s9',n:9,ph:'domain',phl:'Domain',t:'ML Pipeline — 교통 예측 모델',note:'"ML 프로젝트 경험?" 물으면 답할 수 있어야. 데이터→전처리→모델→평가 파이프라인을 혼자 짜는 게 목표.',topics:['scikit-learn: train/test split, CV, feature engineering','교통 수요 예측: 시계열 특성 → Random Forest / XGBoost','모델 평가: RMSE, MAE, R² — 왜 이 metric을 썼는지 설명','LSTM/GNN 개념 소개 (석사 과정에서 깊게 배울 내용)','실습: NYC Taxi 수요 예측 end-to-end'],tags:['scikit-learn','XGBoost','Feature Engineering','RMSE'],rev:'GIS 숙제 리뷰',hw:'NYC Taxi 수요 예측 모델: feature engineering → 학습 → 평가 → Jupyter notebook 제출'},
+  {id:'s10',n:10,ph:'final',phl:'Final',t:'Mock Interview + 포트폴리오 전략',note:'새 개념 없음. 실전 감각 + 면접 전략. 미국 인터뷰는 "설명하면서 푸는 것"이 핵심.',topics:['Mock Coding (30분): LeetCode Medium 2문제 — 영어로 사고 과정 설명','Mock Data (15분): "이 데이터 분석해봐" 스타일 pandas + SQL','포트폴리오: GitHub에 교통 프로젝트 3개 올리는 로드맵','자습 플랜: LeetCode 75, Blind 75, NeetCode 로드맵','미국 취업: LinkedIn 최적화, 네트워킹, 면접 프로세스'],tags:['Mock Interview','Portfolio','Blind 75','LinkedIn'],rev:'ML Pipeline 숙제 리뷰',hw:'없음 — 자습 플랜: 주 3문제 LeetCode + 월 1개 교통 프로젝트 + GitHub 관리'}
+];
+const phCls={foundations:'phase-foundations',core:'phase-core',domain:'phase-domain',final:'phase-final'};
+const tabLabels=['Python','자료구조','Hash·BS','Graph','DP','SQL','Pandas','GIS','ML','Mock'];
+function getState(){try{return JSON.parse(localStorage.getItem('cur_done')||'{}')}catch{return{}}}
+function setState(o){localStorage.setItem('cur_done',JSON.stringify(o))}
+const tabs=document.getElementById('tabs');
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='tab-btn';b.dataset.t=s.id;b.innerHTML=`<span class="tab-num">${s.n}</span>${tabLabels[i]}`;tabs.appendChild(b)});
+const main=document.getElementById('main');
+S.forEach(s=>{const d=document.createElement('div');d.className='panel';d.id=s.id;const st=getState(),done=st[s.id]||false;
+d.innerHTML=`<div class="card"><div class="card-head"><div><div class="sess-num">Session ${s.n}</div><div class="sess-title">${s.t}</div></div><span class="phase-tag ${phCls[s.ph]}">${s.phl}</span></div><div class="card-body"><div class="sec"><div class="note">${s.note}</div></div><div class="sec"><div class="sec-title">📋 Topics</div><ul class="topics">${s.topics.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${s.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div><div class="sec"><div class="sec-title">📝 Homework</div>${s.rev?`<div class="hw-review">✓ ${s.rev}</div>`:''}
+<div class="hw-box">${s.hw}</div></div></div><div class="card-footer" data-s="${s.id}"><div class="chk ${done?'on':''}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="chk-label ${done?'on':''}">${done?'Completed':'Mark as complete'}</span></div></div>`;
+main.appendChild(d)});
+function renderOV(){const g=document.getElementById('ov-list'),st=getState();
+g.innerHTML=S.map(s=>{const done=st[s.id]||false;return `<div class="ov-item" data-go="${s.id}"><div class="ov-num ${done?'ov-done':''}">${done?'✓':s.n}</div><div class="ov-body"><div class="ov-title">${s.t}</div><div class="ov-desc">${s.hw}</div></div><span class="ov-phase ${phCls[s.ph]}">${s.phl}</span></div>`}).join('');
+g.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(el.dataset.go));
+const c=Object.values(st).filter(Boolean).length;
+document.getElementById('prog-txt').textContent=`${c} / 10`;
+document.getElementById('prog-bar').style.width=`${c*10}%`}
+renderOV();
+function go(id){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));const btn=document.querySelector(`[data-t="${id}"]`),pan=document.getElementById(id);if(btn)btn.classList.add('active');if(pan)pan.classList.add('active');if(btn)btn.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});window.scrollTo({top:0,behavior:'smooth'})}
+tabs.onclick=e=>{const b=e.target.closest('.tab-btn');if(b)go(b.dataset.t)};
+document.addEventListener('click',e=>{const f=e.target.closest('.card-footer');if(!f)return;const sid=f.dataset.s,st=getState();st[sid]=!st[sid];setState(st);const chk=f.querySelector('.chk'),lbl=f.querySelector('.chk-label');chk.classList.toggle('on',st[sid]);lbl.classList.toggle('on',st[sid]);lbl.textContent=st[sid]?'Completed':'Mark as complete';const tb=document.querySelector(`[data-t="${sid}"]`);if(tb)tb.classList.toggle('done',st[sid]);renderOV()});
+(function(){const st=getState();Object.entries(st).forEach(([k,v])=>{if(v){const b=document.querySelector(`[data-t="${k}"]`);if(b)b.classList.add('done')}})})();
+</script>
+</body>
+</html>
